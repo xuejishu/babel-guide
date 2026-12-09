@@ -2,6 +2,13 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#0b0d10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="巴别塔攻略">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>巴别塔圣歌 · 图文攻略与五语字典</title>
 <meta name="description" content="《巴别塔圣歌》图文攻略 + 五层语言对照字典：186 个象形字符、构字部件、碑文例句、罗塞塔石碑，以及带截图对照的流程攻略。">
@@ -451,6 +458,7 @@ footer .line{height:1px;background:var(--line);margin-bottom:16px}
 .w-chap-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 12px}
 .w-chap-tools button{border:1px solid var(--line2);background:var(--panel2);color:var(--ink2);border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s}
 .w-chap-tools button:hover{border-color:var(--gold);color:var(--gold)}
+.w-chap-tools .w-chap-mp{font-size:12px;color:var(--gold);text-decoration:none;margin-left:auto}
 .w-chap-tools .w-chap-count{font-size:12px;color:var(--muted);margin-left:2px}
 
 /* ---------- toc ---------- */
@@ -1342,6 +1350,7 @@ function renderWalk(){
   tools.className = "w-chap-tools";
   tools.innerHTML = '<button type="button" data-chap="all">全部展开</button>' +
                     '<button type="button" data-chap="none">全部收起</button>' +
+                    '<a class="w-chap-mp" href="c0.html">分章阅读（打开更快）→</a>' +
                     '<span class="w-chap-count">共 ' + chapBodies.length + ' 节，点标题可折叠</span>';
   inner.insertBefore(tools, inner.firstChild);
 
@@ -2031,5 +2040,6 @@ init();
 
 })();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
